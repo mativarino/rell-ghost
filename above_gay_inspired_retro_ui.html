@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rel.ghost inspired</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#140308;
+      color:#e9e2ff;
+      overflow-x:hidden;
+      min-height:100vh;
+      position:relative;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at 20% 20%,rgba(255,255,255,.08),transparent 2%),
+      radial-gradient(circle at 80% 30%,rgba(255,255,255,.06),transparent 2%),
+      radial-gradient(circle at 50% 80%,rgba(255,255,255,.05),transparent 2%),
+      linear-gradient(180deg,#000000,#010101 55%,#050505);
+      z-index:-2;
+    }
+
+    .stars{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      overflow:hidden;
+    }
+
+    .star{
+      position:absolute;
+      width:2px;
+      height:2px;
+      background:#bfa7ff;
+      opacity:.6;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle{
+      0%,100%{opacity:.2;transform:scale(1)}
+      50%{opacity:1;transform:scale(1.6)}
+    }
+
+    .container{
+      width:900px;
+      max-width:95%;
+      margin:40px auto;
+      background:rgba(8,2,4,.72);
+      border:1px solid rgba(255,70,120,.14);
+      box-shadow:0 0 60px rgba(255,20,80,.22);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 24px;
+      border-bottom:1px solid #24134e;
+    }
+
+    .logo{
+      font-size:38px;
+      font-weight:800;
+      color:#ff7a9f;
+      text-shadow:0 0 22px rgba(255,40,100,.9);
+      letter-spacing:-2px;
+    }
+
+    nav{
+      display:flex;
+      gap:28px;
+      font-size:15px;
+    }
+
+    nav a{
+      color:#ffe4ec;
+      text-decoration:none;
+      transition:.2s;
+    }
+
+    nav a:hover{
+      color:#ff5d8f;
+      text-shadow:0 0 14px #ff3366;
+    }
+
+    .panel{
+      margin:34px 20px;
+      border:1px solid #1f1147;
+      background:rgba(0,0,0,.35);
+      border-radius:6px;
+      overflow:hidden;
+    }
+
+    .panel-title{
+      padding:14px;
+      border-bottom:1px solid #1c103d;
+      color:#ff4d7d;
+      font-size:14px;
+    }
+
+    .panel-body{
+      padding:22px;
+    }
+
+    h1{
+      font-size:52px;
+      margin-bottom:18px;
+      color:#fff5f7;
+      line-height:1;
+    }
+
+    p{
+      color:#d6b8c2;
+      line-height:1.8;
+      margin-bottom:12px;
+    }
+
+    .purple{
+      color:#ff4f7b;
+    }
+
+    .tool-section{
+      margin-top:25px;
+    }
+
+    .tool-section h3{
+      margin-bottom:14px;
+      color:#9f67ff;
+      font-size:15px;
+    }
+
+    .badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .badge{
+      border:none;
+      background:transparent;
+      padding:10px 0;
+      border-radius:0;
+      color:#efe7ff;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      transition:.25s;
+      cursor:pointer;
+    }
+
+    .badge:hover{
+      transform:translateX(6px);
+      color:#ff6b8d;
+      text-shadow:0 0 12px rgba(255,80,120,.5);
+    }
+
+    .icon{
+      width:18px;
+      height:18px;
+      border-radius:5px;
+      background:#ff4f7b;
+      box-shadow:0 0 12px #ff4f7b;
+    }
+
+    .footer-nav{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:40px;
+      padding:35px;
+      color:#ff4f7b;
+      font-size:30px;
+    }
+
+    .tomato{
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      background:radial-gradient(circle at top,#ff7a9d,#c4003f);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 0 25px rgba(255,50,100,.45);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+
+    .tiny{
+      position:fixed;
+      top:20px;
+      right:24px;
+      color:#fff5f7;
+      opacity:.7;
+      font-size:22px;
+    }
+
+    @media(max-width:700px){
+      header{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      nav{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      h1{
+        font-size:38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="tiny">👻</div>
+
+<div class="container">
+
+  <header>
+    <div class="logo">rel.ghost</div>
+
+    <nav>
+      <a href="#">/~</a>
+      <a href="#">/projects</a>
+      <a href="#">/my-sona</a>
+      <a href="#">/buttons</a>
+      <a href="#">/contact</a>
+    </nav>
+  </header>
+
+  <section class="panel">
+    <div class="panel-title">about.</div>
+
+    <div class="panel-body">
+      <h1>hey, i'm Phantom or Ghost.</h1>
+
+      <p>i'm a <span class="purple">creative frontend developer</span> who enjoys building experimental websites, creative frontend systems, and ghostly cyber projects.</p>
+
+      <p>i mostly work solo and enjoy creating futuristic UI concepts, browser tools, and aesthetic web experiences with smooth visuals and custom systems.</p>
+
+      <p>i use linux as my primary operating system, enjoy making unique interfaces, and spend time experimenting with animations, graphics, and networking tools.</p>
+
+      <p>this site was recreated with a rel.ghost inspired aesthetic using pure HTML, CSS, and JavaScript.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">my tools.</div>
+
+    <div class="panel-body">
+
+      <div class="tool-section">
+        <h3>IDEs</h3>
+        <div class="badges">
+          <div class="badge"><div class="icon"></div>VSCode</div>
+          <div class="badge"><div class="icon"></div>Zed</div>
+          <div class="badge"><div class="icon"></div>JetBrains</div>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <h3>Languages</h3>
+        <div class="badges">
+          <div class="badge"><div class="icon"></div>TypeScript</div>
+          <div class="badge"><div class="icon"></div>JavaScript</div>
+          <div class="badge"><div class="icon"></div>Python</div>
+          <div class="badge"><div class="icon"></div>Lua</div>
+          <div class="badge"><div class="icon"></div>Bash</div>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <h3>Frameworks</h3>
+        <div class="badges">
+          <div class="badge"><div class="icon"></div>Vue</div>
+          <div class="badge"><div class="icon"></div>React</div>
+          <div class="badge"><div class="icon"></div>Next.js</div>
+          <div class="badge"><div class="icon"></div>Express</div>
+          <div class="badge"><div class="icon"></div>Cloudflare</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="footer-nav">
+    ←
+    <div class="tomato">👾</div>
+    →
+  </div>
+
+</div>
+
+<script>
+  const stars = document.getElementById('stars');
+
+  document.body.addEventListener('mousemove', e => {
+    document.body.style.backgroundPosition = `${e.clientX/120}px ${e.clientY/120}px`;
+  });
+
+  for(let i = 0; i < 180; i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top = Math.random()*100 + 'vh';
+    s.style.animationDelay = Math.random()*5 + 's';
+    s.style.opacity = Math.random();
+
+    stars.appendChild(s);
+  }
+
+  document.querySelectorAll('.badge').forEach(b => {
+    b.addEventListener('mousemove', e => {
+      const x = e.offsetX;
+      const y = e.offsetY;
+      b.style.background = 'transparent';
+    });
+
+    b.addEventListener('mouseleave', () => {
+      b.style.background = 'transparent';
+    });
+  });
+</script>
+
+</body>
+</html>
